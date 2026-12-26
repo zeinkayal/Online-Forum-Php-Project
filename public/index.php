@@ -25,6 +25,16 @@ switch($requestUri){
     case '/':
         require_once __DIR__ . "/../Views/home.php";
         break;
+    case '/posts':
+    case '/posts/create':
+    case '/posts/show':
+    case '/posts/edit':
+    case '/posts/delete':
+        $postDAO = new App\DAO\PostDAO($pdo);
+        $postService = new App\Services\PostService($postDAO);
+        $postController = new App\Controllers\PostController($postService);
+        $postController->handle($requestUri, $method);
+        break;
     case '/login':
         if ($method === 'GET') {
             $authController->showLoginForm();

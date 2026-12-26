@@ -8,7 +8,7 @@ Before starting, ensure you have the following installed on your machine:
 
 * **Git** (to clone the repository)
 
-* **PHP 8.1+** with the `PDO` and `pdo_mysql` extensions enabled
+* **PHP 8.1+** with the `PDO`, `pdo_mysql` and `mbstring` extensions enabled
 
 * **MySQL / MariaDB** (via XAMPP, LAMPP, MAMP, Laragon, or native installation)
 
@@ -17,9 +17,8 @@ Before starting, ensure you have the following installed on your machine:
 Open your terminal (Command Prompt/PowerShell on Windows, Terminal on macOS/Linux) and run:
 
 ```
-git clone <YOUR_REPOSITORY_URL>
-cd my_php_project
-
+git clone --branch forum-with-posts https://github.com/zeinkayal/Online-Forum-Php-Project.git
+cd Online-Forum-Php-Project
 ```
 
 ## 🗄️ Step 2: Database Setup
@@ -28,26 +27,22 @@ cd my_php_project
 
 2. Open **phpMyAdmin** (`http://localhost/phpmyadmin`) or your preferred MySQL CLI client.
 
-3. Create a new database named `lebanese_forum` (or whatever name matches your config) with `utf8mb4_unicode_ci` collation:
+3. Create the database named in `src/config/config.php`. The default is `Forum`.
 
 ```
-CREATE DATABASE IF NOT EXISTS lebanese_forum CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE lebanese_forum;
-
+CREATE DATABASE IF NOT EXISTS Forum CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE Forum;
 ```
 
-4. Create the `users` table:
+4. In phpMyAdmin, select `Forum` and use **Import** to load [Database/users.sql](Database/users.sql) first, then [Database/posts.sql](Database/posts.sql). If you already have the forum's `users` table, import only `posts.sql`.
 
-```
-CREATE TABLE users (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(50) NOT NULL UNIQUE,
-    email VARCHAR(100) NOT NULL UNIQUE,
-    password_hash VARCHAR(255) NOT NULL,
-    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+   You can also start the MySQL client from the project root and run these commands for a fresh database.
 
-```
+   ```sql
+   USE Forum;
+   SOURCE Database/users.sql;
+   SOURCE Database/posts.sql;
+   ```
 
 ## ⚙️ Step 3: Configure Database Credentials
 
@@ -60,7 +55,7 @@ CREATE TABLE users (
 
 return [
     'host' => '127.0.0.1',
-    'dbname' => 'lebanese_forum',
+    'dbname' => 'Forum',
     'username' => 'root',
     'password' => '' // Default is empty on XAMPP/LAMPP; 'root' on MAMP
 ];
@@ -71,7 +66,7 @@ return [
 
 Because this project uses Vanilla PHP with a custom PSR-4 autoloader and a `public/` document root, we run it using PHP's built-in development server.
 
-> **Important Note on Case Sensitivity:** Linux and macOS (case-sensitive APFS) strictly enforce folder and file name casing (`public/`, `src/`, `views/`). Always keep directory and namespace names exact.
+> Keep the exact directory names (`public/`, `src/`, `Views/`) on case-sensitive file systems.
 
 ### 🪟 Windows (XAMPP / Laragon)
 
@@ -88,7 +83,7 @@ Because this project uses Vanilla PHP with a custom PSR-4 autoloader and a `publ
 
    *(If `php` is not recognized, add `C:\xampp\php` to your System Environment Variables `PATH`, or run `C:\xampp\php\php.exe` directly).*
 
-4. Ensure `extension=pdo_mysql` is uncommented in `C:\xampp\php\php.ini`.
+4. Ensure `extension=pdo_mysql` and `extension=mbstring` are uncommented in `C:\xampp\php\php.ini`.
 
 5. Start the server:
 
@@ -152,6 +147,8 @@ Open your browser and navigate to:
 
 * **Login:** `http://localhost:3000/login`
 
+* **Posts:** `http://localhost:3000/posts`
+
 * **Logout:** `http://localhost:3000/logout`
 
 ### Quick Verification Checklist:
@@ -162,7 +159,9 @@ Open your browser and navigate to:
 
 3. Log in via `/login` and confirm your username appears in the navigation bar.
 
-4. Click **Logout** and verify you are redirected to `/` with your session cleared.
+4. Open [Create post](http://localhost:3000/posts/create), publish a test post, and check that you can edit and delete it.
+
+5. Click **Logout** and verify you are redirected to `/` with your session cleared.
 
 ## 🛠️ Troubleshooting Common Issues
 

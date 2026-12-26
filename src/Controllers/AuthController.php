@@ -9,10 +9,10 @@ class AuthController{
        $this->userService=$userService;
     }
     public function showLoginForm(){
-        require_once __DIR__."../../../Views/auth/login.php";
+        require_once __DIR__."/../../Views/auth/login.php";
     }
     public function showRegisterationForm(){
-        require_once __DIR__."../../../Views/auth/register.php";
+        require_once __DIR__."/../../Views/auth/register.php";
     }
     public function register(){
         if($_SERVER['REQUEST_METHOD']==='POST'){
@@ -47,7 +47,6 @@ class AuthController{
                 $email=$_POST['email']??'';
                 $password=$_POST['password']??'';
                 $user=$this->userService->login($email,$password);
-                session_start();
                 $_SESSION['user_id']=$user->getId();
                 $_SESSION['username']=$user->getUserName();
                 header("Location: /");

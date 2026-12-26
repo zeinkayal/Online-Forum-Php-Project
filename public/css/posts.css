@@ -1,0 +1,148 @@
+/* Loaded only by the posts layout, after the shared stylesheet. */
+header, nav, .post-bar, .post-meta, .post-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    overflow-wrap: anywhere;
+}
+
+.post-bar {
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+}
+
+main a, nav [aria-current] {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+main a:hover {
+    text-decoration: underline;
+}
+
+.back {
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.hero {
+    margin-bottom: 1.25rem;
+    padding: clamp(1.1rem, 4vw, 2rem);
+    overflow-wrap: anywhere;
+}
+
+.hero h2 a {
+    color: var(--text-primary);
+}
+
+.hero h2 a:hover {
+    color: var(--accent);
+}
+
+.post-meta {
+    gap: 0.5rem 1rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+.category, .success {
+    background: #f0fdfa;
+    color: var(--accent-hover);
+    border-radius: 6px;
+}
+
+.category {
+    padding: 0.2rem 0.65rem;
+    font-weight: 600;
+}
+
+.success {
+    margin-bottom: 1.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #99f6e4;
+}
+
+.post-content {
+    white-space: pre-wrap;
+    line-height: 1.8;
+}
+
+.post-actions {
+    margin-top: 1.25rem;
+    border-top: 1px solid var(--border-color);
+    padding-top: 1rem;
+}
+
+.post-actions .read-post {
+    margin-right: auto;
+}
+
+.form-group input, select, textarea {
+    font: inherit;
+}
+
+select, textarea {
+    display: block;
+    width: 100%;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    color: var(--text-primary);
+    background: var(--bg-card);
+    resize: vertical;
+}
+
+select:focus, textarea:focus {
+    outline: 2px solid var(--accent);
+}
+
+.primary, .post-actions button {
+    width: auto;
+    margin: 0;
+    padding: 0.65rem 1.25rem;
+    border-radius: 6px;
+    color: white;
+    background: var(--accent);
+    font: inherit;
+    font-weight: 600;
+}
+
+.primary:hover {
+    background: var(--accent-hover);
+    text-decoration: none;
+}
+
+a.danger {
+    color: var(--error-text);
+}
+
+button.danger[type="submit"] {
+    background: var(--error-text);
+}
+
+button.danger[type="submit"]:hover {
+    background: #991b1b;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding: 1rem;
+    }
+
+    main {
+        margin: 1.25rem auto;
+        padding: 0 1rem;
+    }
+
+    nav, .post-actions {
+        gap: 0.75rem;
+    }
+
+    header nav span {
+        flex-basis: 100%;
+        order: 1;
+    }
+}

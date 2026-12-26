@@ -10,6 +10,7 @@
         <h1>🇱🇧 Lebanese Software Engineers</h1>
         <nav>
             <a href="/">Home</a>
+            <a href="/posts">Posts</a>
             
             <?php if (isset($_SESSION['user_id'])): ?>
                 <span ">
